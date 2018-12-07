@@ -1,0 +1,16 @@
+Pessimistic lock : record 수정 시도시 선 잠금 후 수행(InnoDB default)
+
+Optimistic lock : record 선 수정 후 충돌이 발생햇는지 확인. 문제가 잇을 시 rollback
+- https://stackoverflow.com/questions/17431338/optimistic-locking-in-mysql
+- https://www.baeldung.com/jpa-optimistic-locking
+
+{{{
+2. Understanding Optimistic Locking
+In order to use optimistic locking, we need to have an entity including a property with @Version annotation. 
+While using it, each transaction that reads data holds the value of the version property.
+
+Before the transaction wants to make an update, it checks the version property again.
+
+If the value has changed in the meantime an OptimisticLockException is thrown. 
+Otherwise, the transaction commits the update and increments a value version property.
+}}}
